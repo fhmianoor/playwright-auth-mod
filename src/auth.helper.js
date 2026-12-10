@@ -1,18 +1,21 @@
 const { LoginPage } = require('./login.page');
+const fs = require('node:fs/promises');
+const path = require('node:path');
 
-/**
- * simpan session/cookies
- */
-async function saveAuthState(page, { loginUrl, username, password, savePath = 'playwright/.auth/user.json', expectedUrlPattern = '**/dashboard' }) {
-  const loginPage = new LoginPage(page);
-  
+async function saveAuthState(page, {
+  loginUrl,
+  username,
+  password,
+  savePath = 'playwright/.auth/user.json',
+  expectedUrlPattern = '**/dashboard',
+  selectors,
+}) {
+  const loginPage = new LoginPage(page, selectors);
   await loginPage.goto(loginUrl);
   await loginPage.login(username, password);
-  
-  // redirect ke dashboard
   await page.waitForURL(expectedUrlPattern);
 
-  // Simpan state/cookie ke file JSON
+  await fs.mkdir(path.dirname(path.resolve(savePath)), { recursive: true });
   await page.context().storageState({ path: savePath });
 }
 

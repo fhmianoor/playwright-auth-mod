@@ -1,14 +1,25 @@
 {
   "name": "playwright-auth-mod",
   "version": "1.0.0",
-  "description": "",
+  "description": "Reusable Playwright helpers for logging in and saving authenticated browser state.",
   "main": "src/index.js",
-  "scripts": {},
+  "exports": "./src/index.js",
+  "scripts": {
+    "test": "playwright test",
+    "test:chromium": "playwright test --project=chromium",
+    "test:headed": "playwright test --headed",
+    "report": "playwright show-report"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/fhmianoor/playwright-auth-mod.git"
   },
-  "keywords": [],
+  "keywords": [
+    "playwright",
+    "authentication",
+    "testing",
+    "automation"
+  ],
   "author": "",
   "license": "ISC",
   "type": "commonjs",

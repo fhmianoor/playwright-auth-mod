@@ -3,5 +3,5 @@ const { saveAuthState } = require('./auth.helper');
 
 module.exports = {
   LoginPage,
-  saveAuthState
+  saveAuthState,
 };

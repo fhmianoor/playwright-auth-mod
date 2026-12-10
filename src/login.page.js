@@ -1,13 +1,13 @@
 class LoginPage {
   /**
    * @param {import('@playwright/test').Page} page
+   * @param {{ username?: string, password?: string, submit?: string }} [selectors]
    */
-  constructor(page) {
+  constructor(page, selectors = {}) {
     this.page = page;
-    // Sesuaikan selector dengan elemen UI aplikasi
-    this.usernameInput = page.locator('input[name="username"]');
-    this.passwordInput = page.locator('input[name="password"]');
-    this.submitButton = page.locator('button[type="submit"]');
+    this.usernameInput = page.locator(selectors.username ?? 'input[name="username"]');
+    this.passwordInput = page.locator(selectors.password ?? 'input[name="password"]');
+    this.submitButton = page.locator(selectors.submit ?? 'button[type="submit"]');
   }
 
   async goto(loginUrl) {
